@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERA Artworks & Graphic Designs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== RESET & ROOT ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --ink: #0e0e0e;
+      --cream: #faf8f3;
+      --charcoal: #1c1c1c;
+      --muted: #6b6b6b;
+      --border: rgba(0,0,0,0.1);
+      --radius: 16px;
+      --open: #16a34a;
+      --closed: #dc2626;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); overflow-x: hidden; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(250,248,243,0.93); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; gap: 28px; height: 66px;
+    }
+    .logo { text-decoration: none; display: flex; align-items: baseline; gap: 9px; }
+    .logo-era { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--gold); letter-spacing: 3px; }
+    .logo-sub { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 26px; margin-left: auto; }
+    .nav-links a { text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 500; opacity: 0.65; transition: opacity .2s; }
+    .nav-links a:hover { opacity: 1; }
+    .btn-call {
+      display: flex; align-items: center; gap: 7px;
+      background: var(--gold); color: #fff; text-decoration: none;
+      padding: 9px 18px; border-radius: 100px; font-size: 14px; font-weight: 600;
+      transition: background .2s, transform .2s; white-space: nowrap;
+    }
+    .btn-call svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .btn-call:hover { background: #a88430; transform: scale(1.04); }
+    .nav-toggle { display: none; background: none; border: none; font-size: 22px; cursor: pointer; padding: 4px; }
+
+    /* Mobile menu */
+    .mobile-menu { display: none; flex-direction: column; background: var(--cream); border-top: 1px solid var(--border); }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { padding: 14px 24px; text-decoration: none; color: var(--ink); font-weight: 500; border-bottom: 1px solid var(--border); font-size: 15px; }
+    .mobile-menu .m-call { background: var(--gold); color: #fff !important; text-align: center; margin: 10px 16px 14px; border-radius: 10px; border: none !important; font-weight: 600 !important; }
+    .mobile-menu .m-admin { color: var(--muted) !important; font-size: 13px !important; }
+
+    /* ===== HOURS BANNER ===== */
+    .hours-banner {
+      position: fixed; top: 66px; left: 0; right: 0; z-index: 199;
+      background: #fffbeb; border-bottom: 1px solid #fde68a;
+      padding: 7px 16px; font-size: 13px; font-weight: 500;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #ccc; display: inline-block; flex-shrink: 0; }
+    .dot.open { background: var(--open); animation: glow 2s infinite; }
+    .dot.closed { background: var(--closed); }
+    @keyframes glow { 0%,100%{box-shadow:0 0 0 3px rgba(22,163,74,.25)} 50%{box-shadow:0 0 0 7px rgba(22,163,74,.08)} }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 150px 24px 80px; position: relative; overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+    .hc { position: absolute; border-radius: 50%; background: radial-gradient(circle, var(--gold-light), transparent 70%); }
+    .hc1 { width: 700px; height: 700px; right: -200px; top: -150px; opacity: .18; }
+    .hc2 { width: 350px; height: 350px; left: 5%; bottom: 10%; opacity: .1; }
+    .hc3 { width: 180px; height: 180px; right: 28%; top: 30%; opacity: .13; }
+    .hero-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: flex; align-items: center; position: relative; z-index: 1; }
+    .hero-content { max-width: 620px; }
+    .hero-eye { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 20px; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(54px, 8vw, 100px); font-weight: 900; line-height: .93; margin-bottom: 28px; }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-desc { font-size: 17px; color: var(--muted); line-height: 1.75; margin-bottom: 40px; max-width: 460px; }
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { background: var(--gold); color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 100px; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; transition: background .2s, transform .15s; border: none; cursor: pointer; }
+    .btn-primary:hover { background: #a88430; transform: translateY(-2px); }
+    .btn-ghost { background: transparent; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; padding: 14px 28px; border-radius: 100px; font-weight: 500; font-size: 15px; transition: .2s; }
+    .btn-ghost:hover { background: var(--ink); color: #fff; }
+    .hero-badge { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 160px; height: 160px; }
+    .badge-spin { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; animation: spin 14s linear infinite; }
+    .badge-spin svg { width: 160px; height: 160px; }
+    .badge-spin text { font-size: 11px; fill: var(--muted); letter-spacing: 4px; font-family: 'DM Sans'; }
+    .badge-star { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 40px; color: var(--gold); }
+    @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+    /* ===== SECTION COMMON ===== */
+    .s-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 12px; }
+    .s-title { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4vw, 54px); font-weight: 800; line-height: 1.1; margin-bottom: 52px; }
+    .s-title em { font-style: italic; color: var(--gold); }
+
+    /* ===== SERVICES ===== */
+    .services { padding: 100px 0; background: var(--ink); }
+    .services .s-label { color: var(--gold-light); }
+    .services .s-title { color: var(--cream); }
+    .svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .svc-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 36px 28px; transition: background .3s, transform .2s; }
+    .svc-card:hover { background: rgba(255,255,255,.09); transform: translateY(-4px); }
+    .svc-card.feat { background: var(--gold); border-color: var(--gold); }
+    .svc-card.feat .svc-icon, .svc-card.feat h3, .svc-card.feat p { color: #fff; }
+    .svc-icon { font-size: 26px; margin-bottom: 16px; color: var(--gold); }
+    .svc-card h3 { font-family: 'Playfair Display', serif; font-size: 21px; color: var(--cream); margin-bottom: 10px; }
+    .svc-card p { font-size: 14px; color: rgba(250,248,243,.58); line-height: 1.7; }
+
+    /* ===== PORTFOLIO ===== */
+    .portfolio { padding: 100px 0; }
+    .port-grid { display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: 260px 260px; gap: 16px; }
+    .pi { border-radius: var(--radius); overflow: hidden; cursor: pointer; }
+    .pi.tall { grid-row: 1/3; }
+    .pi.wide { grid-column: 2/4; }
+    .pi-in { height: 100%; position: relative; transition: transform .4s; }
+    .pi:hover .pi-in { transform: scale(1.04); }
+    .pi-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.82) 0%, transparent 55%); display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; opacity: 0; transition: opacity .3s; }
+    .pi:hover .pi-ov { opacity: 1; }
+    .pi-tag { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); font-weight: 600; margin-bottom: 5px; }
+    .pi-ov h4 { color: #fff; font-family: 'Playfair Display', serif; font-size: 19px; }
+
+    /* ===== ABOUT ===== */
+    .about { padding: 100px 0; background: var(--ink); }
+    .about .s-label { color: var(--gold-light); }
+    .about .s-title { color: var(--cream); }
+    .ab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .ab-visual { position: relative; height: 380px; }
+    .ab-ring { position: absolute; border-radius: 50%; }
+    .ab-ring.r1 { width: 300px; height: 300px; background: var(--gold); opacity: .14; top: 0; left: 0; }
+    .ab-ring.r2 { width: 190px; height: 190px; background: var(--gold-light); opacity: .1; bottom: 20px; right: 20px; }
+    .ab-stats { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px; }
+    .ab-stat span { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 900; color: var(--gold); display: block; line-height: 1; }
+    .ab-stat { font-size: 12px; color: rgba(250,248,243,.45); letter-spacing: 1px; text-align: center; }
+    .ab-text p { color: rgba(250,248,243,.7); font-size: 16px; line-height: 1.8; margin-bottom: 20px; }
+
+    /* ===== CONTACT ===== */
+    .contact { padding: 100px 0; }
+    .ct-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: start; }
+    .ct-info { display: flex; flex-direction: column; gap: 28px; }
+    .ct-item { display: flex; align-items: flex-start; gap: 16px; }
+    .ct-ic { font-size: 22px; width: 46px; height: 46px; background: var(--ink); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ct-lbl { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+    .ct-val { font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; }
+    .ct-val:hover { color: var(--gold); }
+    .btn-call-lg { display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--gold); color: #fff; text-decoration: none; padding: 16px 32px; border-radius: 100px; font-weight: 600; font-size: 17px; transition: .2s; }
+    .btn-call-lg svg { width: 20px; height: 20px; }
+    .btn-call-lg:hover { background: #a88430; transform: scale(1.03); }
+    .ct-form { display: flex; flex-direction: column; gap: 18px; }
+    .fg { display: flex; flex-direction: column; gap: 6px; }
+    .fg label { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .fg input, .fg select, .fg textarea { border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 14px; font-family: inherit; font-size: 15px; color: var(--ink); background: #fff; outline: none; transition: border-color .2s; resize: vertical; }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--gold); }
+    .fw { width: 100%; justify-content: center; border-radius: 10px; }
+
+    /* ===== FOOTER ===== */
+    .site-footer { background: var(--charcoal); padding: 36px 0; }
+    .ft-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
+    .ft-brand { display: flex; align-items: baseline; gap: 10px; }
+    .ft-brand .logo-era { font-size: 20px; }
+    .ft-brand p { font-size: 12px; color: rgba(255,255,255,.38); }
+    .ft-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .ft-links a { text-decoration: none; font-size: 13px; color: rgba(255,255,255,.45); transition: color .2s; }
+    .ft-links a:hover { color: var(--gold); }
+    .ft-links .adm { color: rgba(255,255,255,.18) !important; font-size: 11px !important; }
+    .ft-copy { font-size: 12px; color: rgba(255,255,255,.28); }
+
+    /* ===== ADMIN MODAL ===== */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 500;
+      background: rgba(0,0,0,.65); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 20px; padding: 40px; width: 100%; max-width: 520px;
+      max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      animation: slideUp .25s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+    .modal-head h2 { font-size: 20px; font-weight: 700; }
+    .modal-close { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); line-height: 1; padding: 4px; }
+    .modal-close:hover { color: var(--ink); }
+    .adm-section { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #f1f5f9; }
+    .adm-section:last-of-type { border-bottom: none; }
+    .adm-section h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); font-weight: 600; margin-bottom: 16px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .info-box { background: #fef9ee; border: 1px solid #fde68a; border-radius: 10px; padding: 13px 15px; font-size: 13px; line-height: 1.65; color: #78350f; margin-bottom: 18px; }
+    .info-box code { background: #fef3c7; padding: 1px 5px; border-radius: 4px; font-size: 11px; }
+    .status-msg { font-size: 13px; font-weight: 500; text-align: center; min-height: 18px; margin-top: 12px; }
+    .status-msg.ok { color: var(--open); } .status-msg.err { color: var(--closed); }
+    .preview-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 5px 11px; border-radius: 100px; font-weight: 600; margin: 4px 0 16px; }
+    .chip-open { background: #dcfce7; color: var(--open); } .chip-closed { background: #fee2e2; color: var(--closed); }
+    #adminLoginBox, #adminMainBox { display: none; }
+    #adminLoginBox.show, #adminMainBox.show { display: block; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 960px) {
+      .nav-links, .btn-call { display: none; }
+      .nav-toggle { display: block; }
+      .hero-badge { display: none; }
+      .svc-grid { grid-template-columns: 1fr 1fr; }
+      .port-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .pi.tall, .pi.wide { grid-row: auto; grid-column: auto; }
+      .ab-grid { grid-template-columns: 1fr; }
+      .ab-visual { height: 220px; }
+      .ct-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .svc-grid { grid-template-columns: 1fr; }
+      .port-grid { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; }
+      .ft-inner { flex-direction: column; text-align: center; }
+      .ft-links { justify-content: center; }
+      .modal { padding: 28px 20px; }
+      .row2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="site-header">
+  <nav class="nav">
+    <a href="#" class="logo">
+      <span class="logo-era">ERA</span>
+      <span class="logo-sub">Artworks &amp; Graphic Designs</span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#portfolio">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="tel:+94XXXXXXXXXX" class="btn-call" id="callBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.01 2.82 2 2 0 012 .67h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.49a16 16 0 006.29 6.29l1.19-1.19a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Call Us
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#portfolio">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+94XXXXXXXXXX" class="m-call" id="mobileCallBtn">📞 Call Us Now</a>
+    <a href="#" class="m-admin" id="openAdminMobile">⚙ Admin</a>
+  </div>
+</header>
+
+<!-- ══ HOURS BANNER ══ -->
+<div class="hours-banner" id="hoursBanner">
+  <span class="dot" id="statusDot"></span>
+  <span id="statusText">Loading…</span>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hc hc1"></div>
+    <div class="hc hc2"></div>
+    <div class="hc hc3"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <p class="hero-eye">Creative Studio</p>
+      <h1 class="hero-title">Artworks<br><em>&amp; Graphic</em><br>Designs</h1>
+      <p class="hero-desc">We craft brands, visuals &amp; experiences that stop people in their tracks. From logos to full campaigns — ERA makes it unforgettable.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Start a Project</a>
+        <a href="#portfolio" class="btn-ghost">View Our Work</a>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-spin">
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <path id="circle-path" fill="none" d="M 80,80 m -58,0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0"/>
+          <text><textPath href="#circle-path" startOffset="0%">ERA · CREATIVE · STUDIO · ARTWORKS · </textPath></text>
+        </svg>
+      </div>
+      <div class="badge-star">✦</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="s-label">What We Do</div>
+    <h2 class="s-title">Our Services</h2>
+    <div class="svc-grid">
+      <div class="svc-card"><div class="svc-icon">⬡</div><h3>Brand Identity</h3><p>Logos, brand guidelines, color systems &amp; typography that make your brand unforgettable.</p></div>
+      <div class="svc-card feat"><div class="svc-icon">✦</div><h3>Graphic Design</h3><p>Posters, flyers, banners &amp; marketing collateral with striking visual impact.</p></div>
+      <div class="svc-card"><div class="svc-icon">◈</div><h3>Digital Artwork</h3><p>Custom illustrations, digital paintings &amp; unique art pieces for personal or commercial use.</p></div>
+      <div class="svc-card"><div class="svc-icon">▣</div><h3>Print Design</h3><p>Business cards, brochures, packaging &amp; large-format prints ready for professional printing.</p></div>
+      <div class="svc-card"><div class="svc-icon">◎</div><h3>Social Media Kits</h3><p>Complete packages — templates, covers, highlight icons &amp; story designs.</p></div>
+      <div class="svc-card"><div class="svc-icon">✧</div><h3>Custom Illustrations</h3><p>Hand-crafted and digital illustrations tailored to your brand personality and vision.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PORTFOLIO ══ -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="s-label">Our Work</div>
+    <h2 class="s-title">Featured Projects</h2>
+    <div class="port-grid">
+      <div class="pi tall"><div class="pi-in" style="background:linear-gradient(135deg,#1a1a2e,#0f3460)"><div class="pi-ov"><span class="pi-tag">Brand Identity</span><h4>Luxe Café Branding</h4></div></div></div>
+      <div class="pi"><div class="pi-in" style="background:linear-gradient(135deg,#2d1b69,#7c3aed)"><div class="pi-ov"><span class="pi-tag">Poster Design</span><h4>Event Campaign</h4></div></div></div>
+      <div class="pi"><div class="pi-in" style="background:linear-gradient(135deg,#065f46,#10b981)"><div class="pi-ov"><span class="pi-tag">Social Media</span><h4>Wellness Brand Kit</h4></div></div></div>
+      <div class="pi"><div class="pi-in" style="background:linear-gradient(135deg,#7f1d1d,#ef4444)"><div class="pi-ov"><span class="pi-tag">Logo Design</span><h4>Sports Club Logo</h4></div></div></div>
+      <div class="pi wide"><div class="pi-in" style="background:linear-gradient(135deg,#78350f,#f59e0b)"><div class="pi-ov"><span class="pi-tag">Print Design</span><h4>Restaurant Menu &amp; Collateral</h4></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section class="about" id="about">
+  <div class="container ab-grid">
+    <div class="ab-visual">
+      <div class="ab-ring r1"></div>
+      <div class="ab-ring r2"></div>
+      <div class="ab-stats">
+        <div class="ab-stat"><span>200+</span>Projects Delivered</div>
+        <div class="ab-stat"><span>5★</span>Client Rating</div>
+        <div class="ab-stat"><span>100%</span>Satisfaction</div>
+      </div>
+    </div>
+    <div class="ab-text">
+      <div class="s-label">Who We Are</div>
+      <h2 class="s-title">Born from a passion <em>for art.</em></h2>
+      <p>ERA Artworks &amp; Graphic Designs is a creative studio dedicated to producing visuals that speak louder than words. We combine artistic intuition with design strategy to build brands that truly stand out.</p>
+      <p>Whether you're a startup finding your voice or an established brand seeking a refresh — we bring your vision to life with precision and creativity.</p>
+      <a href="#contact" class="btn-primary">Work With Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="s-label">Get In Touch</div>
+    <h2 class="s-title">Let's Create Together</h2>
+    <div class="ct-grid">
+      <div class="ct-info">
+        <div class="ct-item">
+          <div class="ct-ic">📞</div>
+          <div>
+            <p class="ct-lbl">Phone / WhatsApp</p>
+            <a href="tel:+94XXXXXXXXXX" class="ct-val" id="phoneLink">+94 XX XXX XXXX</a>
+          </div>
+        </div>
+        <div class="ct-item">
+          <div class="ct-ic">📧</div>
+          <div>
+            <p class="ct-lbl">Email</p>
+            <a href="mailto:info@eraartworks.com" class="ct-val">info@eraartworks.com</a>
+          </div>
+        </div>
+        <div class="ct-item">
+          <div class="ct-ic">🕐</div>
+          <div>
+            <p class="ct-lbl">Business Hours</p>
+            <p class="ct-val" id="hoursDisplay">Loading…</p>
+          </div>
+        </div>
+        <a href="tel:+94XXXXXXXXXX" class="btn-call-lg" id="callLargeBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.01 2.82 2 2 0 012 .67h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.49a16 16 0 006.29 6.29l1.19-1.19a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call Us Now
+        </a>
+      </div>
+      <form class="ct-form" id="contactForm">
+        <div class="fg"><label>Your Name</label><input type="text" placeholder="e.g. John Silva" required /></div>
+        <div class="fg"><label>Email / Phone</label><input type="text" placeholder="your@email.com or +94..." required /></div>
+        <div class="fg">
+          <label>Service Needed</label>
+          <select><option>Brand Identity</option><option>Graphic Design</option><option>Digital Artwork</option><option>Print Design</option><option>Social Media Kit</option><option>Custom Illustration</option><option>Other</option></select>
+        </div>
+        <div class="fg"><label>Message</label><textarea rows="4" placeholder="Tell us about your project…"></textarea></div>
+        <button type="submit" class="btn-primary fw">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="site-footer">
+  <div class="container ft-inner">
+    <div class="ft-brand"><span class="logo-era">ERA</span><p>Artworks &amp; Graphic Designs</p></div>
+    <div class="ft-links">
+      <a href="#services">Services</a>
+      <a href="#portfolio">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#" class="adm" id="openAdminFooter">⚙ Admin</a>
+    </div>
+    <p class="ft-copy">&copy; <span id="year"></span> ERA Artworks. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ══ ADMIN MODAL ══ -->
+<div class="modal-overlay" id="adminOverlay">
+  <div class="modal">
+
+    <!-- Login -->
+    <div id="adminLoginBox" class="show">
+      <div class="modal-head">
+        <h2>🔐 Admin Login</h2>
+        <button class="modal-close" id="closeAdminModal">✕</button>
+      </div>
+      <div class="info-box">
+        Uses your <strong>GitHub Personal Access Token</strong> to save changes directly to your repo.<br><br>
+        Create one: GitHub → Settings → Developer Settings → Fine-grained Tokens → Give <code>Contents: Read &amp; Write</code> for this repo.
+      </div>
+      <div class="fg" style="margin-bottom:14px"><label>GitHub Token</label><input type="password" id="tokInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" /></div>
+      <div class="fg" style="margin-bottom:14px"><label>Repository (owner/repo)</label><input type="text" id="repoInput" placeholder="yourusername/era-artworks" /></div>
+      <div class="fg" style="margin-bottom:20px"><label>Branch</label><input type="text" id="branchInput" placeholder="main" value="main" /></div>
+      <button class="btn-primary fw" id="loginBtn" style="border-radius:10px">Connect to GitHub</button>
+      <div class="status-msg" id="loginStatus"></div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminMainBox">
+      <div class="modal-head">
+        <h2>⚙️ Business Settings</h2>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button style="background:none;border:none;font-size:12px;color:var(--muted);cursor:pointer" id="logoutBtn">Disconnect</button>
+          <button class="modal-close" id="closeAdminModal2">✕</button>
+        </div>
+      </div>
+
+      <div class="adm-section">
+        <h3>📞 Contact</h3>
+        <div class="fg" style="margin-bottom:12px"><label>Phone Number</label><input type="tel" id="cfgPhone" placeholder="+94771234567" /></div>
+        <div class="fg"><label>Phone Display Text</label><input type="text" id="cfgPhoneDisplay" placeholder="+94 77 123 4567" /></div>
+      </div>
+
+      <div class="adm-section">
+        <h3>🕐 Business Hours</h3>
+        <div class="row2">
+          <div class="fg"><label>Opens At</label><input type="time" id="cfgOpen" /></div>
+          <div class="fg"><label>Closes At</label><input type="time" id="cfgClose" /></div>
+        </div>
+        <div id="previewChip"></div>
+      </div>
+
+      <div class="adm-section">
+        <h3>🗓️ Temporary Closure</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6">Leave blank to use time-based status. Set dates to force CLOSED (holidays, etc.).</p>
+        <div class="row2">
+          <div class="fg"><label>Close From</label><input type="date" id="cfgCloseDate" /></div>
+          <div class="fg"><label>Close Until</label><input type="date" id="cfgCloseDateEnd" /></div>
+        </div>
+        <div class="fg" style="margin-top:12px"><label>Custom Message (optional)</label><input type="text" id="cfgMsg" placeholder="e.g. Closed for the holidays — back Jan 2!" /></div>
+      </div>
+
+      <button class="btn-primary fw" id="saveBtn" style="border-radius:10px">💾 Save &amp; Publish</button>
+      <div class="status-msg" id="saveStatus"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// CONFIG  –  Edit these defaults for first run
+// ══════════════════════════════════════════
+const DEFAULT_CONFIG = {
+  phone: '+94XXXXXXXXXX',
+  phone_display: '+94 XX XXX XXXX',
+  open_time: '08:00',
+  close_time: '18:00',
+  close_date: '',
+  close_date_end: '',
+  closed_message: '',
+  timezone: 'Asia/Colombo'
+};
+
+// The config is stored in a separate config.json in the same repo.
+// The admin panel reads/writes it via the GitHub API.
+const CONFIG_FILENAME = 'config.json';
+
+// ══════════════════════════════════════════
+// LOAD CONFIG FROM config.json
+// ══════════════════════════════════════════
+async function loadConfig() {
+  try {
+    const res = await fetch(CONFIG_FILENAME + '?t=' + Date.now());
+    if (!res.ok) throw new Error();
+    const cfg = await res.json();
+    applyConfig(cfg);
+  } catch {
+    applyConfig(DEFAULT_CONFIG);
+  }
+}
+
+function applyConfig(cfg) {
+  const phone = cfg.phone || DEFAULT_CONFIG.phone;
+  const display = cfg.phone_display || phone;
+
+  // Update all call links
+  [callBtn, mobileCallBtn, callLargeBtn].forEach(el => {
+    if (el) el.href = 'tel:' + phone.replace(/\s/g,'');
+  });
+  if (phoneLink) phoneLink.textContent = display;
+
+  const hoursEl = document.getElementById('hoursDisplay');
+  if (hoursEl) hoursEl.textContent = `${fmt(cfg.open_time||'08:00')} – ${fmt(cfg.close_time||'18:00')}`;
+
+  updateBanner(cfg);
+}
+
+function fmt(t) {
+  const [h,m] = t.split(':').map(Number);
+  return `${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`;
+}
+
+function updateBanner(cfg) {
+  const dot = document.getElementById('statusDot');
+  const txt = document.getElementById('statusText');
+  if (!dot || !txt) return;
+
+  const tz = cfg.timezone || 'Asia/Colombo';
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: tz }));
+  const today = now.toISOString().split('T')[0];
+
+  // Force closed by date range?
+  const cd = cfg.close_date || '', cde = cfg.close_date_end || cd;
+  if (cd && today >= cd && today <= cde) {
+    dot.className = 'dot closed';
+    txt.textContent = cfg.closed_message || `Closed — reopening after ${fmtDate(cde)}`;
+    return;
+  }
+
+  const cur = now.getHours()*60 + now.getMinutes();
+  const [oh,om] = (cfg.open_time||'08:00').split(':').map(Number);
+  const [ch,cm] = (cfg.close_time||'18:00').split(':').map(Number);
+  const open = oh*60+om, close = ch*60+cm;
+  const isOpen = cur >= open && cur < close;
+
+  dot.className = 'dot ' + (isOpen ? 'open' : 'closed');
+  if (isOpen) {
+    const left = close - cur;
+    txt.textContent = left <= 60
+      ? `Open now · Closing in ${left} min`
+      : `Open now · ${fmt(cfg.open_time||'08:00')} – ${fmt(cfg.close_time||'18:00')}`;
+  } else {
+    txt.textContent = cur < open
+      ? `Closed · Opens at ${fmt(cfg.open_time||'08:00')} today`
+      : `Closed for today · Opens at ${fmt(cfg.open_time||'08:00')} tomorrow`;
+  }
+}
+
+function fmtDate(s) {
+  if (!s) return '';
+  return new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+}
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+const navToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+navToggle?.addEventListener('click', () => mobileMenu?.classList.toggle('open'));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (el) { e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); mobileMenu?.classList.remove('open'); }
+  });
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Contact form
+document.getElementById('contactForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.textContent = "✓ Sent! We'll be in touch soon.";
+  btn.style.background = '#16a34a';
+  btn.disabled = true;
+});
+
+// Element refs for call links
+const callBtn = document.getElementById('callBtn');
+const mobileCallBtn = document.getElementById('mobileCallBtn');
+const callLargeBtn = document.getElementById('callLargeBtn');
+const phoneLink = document.getElementById('phoneLink');
+
+// ══════════════════════════════════════════
+// ADMIN MODAL
+// ══════════════════════════════════════════
+const overlay = document.getElementById('adminOverlay');
+const openAdminBtns = [document.getElementById('openAdminFooter'), document.getElementById('openAdminMobile')];
+openAdminBtns.forEach(b => b?.addEventListener('click', e => { e.preventDefault(); openAdmin(); }));
+document.getElementById('closeAdminModal')?.addEventListener('click', closeAdmin);
+document.getElementById('closeAdminModal2')?.addEventListener('click', closeAdmin);
+overlay?.addEventListener('click', e => { if (e.target === overlay) closeAdmin(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAdmin(); });
+
+function openAdmin() { overlay?.classList.add('open'); restoreSession(); }
+function closeAdmin() { overlay?.classList.remove('open'); }
+
+// ══════════════════════════════════════════
+// GITHUB AUTH & API
+// ══════════════════════════════════════════
+let GH_TOKEN = '', GH_REPO = '', GH_BRANCH = 'main', CFG_SHA = '';
+
+function restoreSession() {
+  GH_TOKEN = sessionStorage.getItem('era_tok') || '';
+  GH_REPO  = sessionStorage.getItem('era_repo') || '';
+  GH_BRANCH= sessionStorage.getItem('era_branch') || 'main';
+  if (GH_TOKEN && GH_REPO) {
+    document.getElementById('repoInput').value = GH_REPO;
+    document.getElementById('branchInput').value = GH_BRANCH;
+    doLogin(true);
+  }
+}
+
+document.getElementById('loginBtn')?.addEventListener('click', () => doLogin(false));
+document.getElementById('tokInput')?.addEventListener('keydown', e => { if (e.key==='Enter') doLogin(false); });
+
+async function doLogin(silent) {
+  const tok  = document.getElementById('tokInput').value.trim() || GH_TOKEN;
+  const repo = document.getElementById('repoInput').value.trim() || GH_REPO;
+  const br   = document.getElementById('branchInput').value.trim() || 'main';
+  if (!tok || !repo) { setStatus('loginStatus','Please enter your token and repo.','err'); return; }
+  if (!silent) { setStatus('loginStatus','Connecting…',''); document.getElementById('loginBtn').disabled = true; }
+  try {
+    const cfg = await ghGetConfig(tok, repo, br);
+    GH_TOKEN = tok; GH_REPO = repo; GH_BRANCH = br;
+    sessionStorage.setItem('era_tok', tok);
+    sessionStorage.setItem('era_repo', repo);
+    sessionStorage.setItem('era_branch', br);
+    showAdminMain(cfg);
+  } catch(e) {
+    setStatus('loginStatus','❌ ' + (e.message||'Could not connect. Check token & repo.'),'err');
+    document.getElementById('loginBtn').disabled = false;
+  }
+}
+
+async function ghGetConfig(tok, repo, branch) {
+  const r = await fetch(`https://api.github.com/repos/${repo}/contents/${CONFIG_FILENAME}?ref=${branch}`,
+    { headers: { Authorization: 'token '+tok, Accept: 'application/vnd.github.v3+json' } });
+  if (!r.ok) throw new Error(`GitHub ${r.status}`);
+  const d = await r.json();
+  CFG_SHA = d.sha;
+  return JSON.parse(atob(d.content.replace(/\n/g,'')));
+}
+
+function showAdminMain(cfg) {
+  document.getElementById('adminLoginBox').classList.remove('show');
+  document.getElementById('adminMainBox').classList.add('show');
+  document.getElementById('cfgPhone').value        = cfg.phone || '';
+  document.getElementById('cfgPhoneDisplay').value = cfg.phone_display || '';
+  document.getElementById('cfgOpen').value         = cfg.open_time || '08:00';
+  document.getElementById('cfgClose').value        = cfg.close_time || '18:00';
+  document.getElementById('cfgCloseDate').value    = cfg.close_date || '';
+  document.getElementById('cfgCloseDateEnd').value = cfg.close_date_end || '';
+  document.getElementById('cfgMsg').value          = cfg.closed_message || '';
+  updatePreviewChip();
+}
+
+// Live preview chip
+['cfgOpen','cfgClose','cfgCloseDate'].forEach(id =>
+  document.getElementById(id)?.addEventListener('change', updatePreviewChip));
+
+function updatePreviewChip() {
+  const open = document.getElementById('cfgOpen')?.value || '08:00';
+  const close = document.getElementById('cfgClose')?.value || '18:00';
+  const cd = document.getElementById('cfgCloseDate')?.value || '';
+  const el = document.getElementById('previewChip');
+  if (!el) return;
+
+  const now = new Date();
+  const today = now.toISOString().split('T')[0];
+  const cur = now.getHours()*60+now.getMinutes();
+  const [oh,om] = open.split(':').map(Number);
+  const [ch,cm] = close.split(':').map(Number);
+  let isOpen = cur >= oh*60+om && cur < ch*60+cm;
+  if (cd && today === cd) isOpen = false;
+
+  el.innerHTML = `<div class="preview-chip ${isOpen?'chip-open':'chip-closed'}">${isOpen?'🟢 Currently: OPEN':'🔴 Currently: CLOSED'}</div>`;
+}
+
+// Save
+document.getElementById('saveBtn')?.addEventListener('click', async () => {
+  const btn = document.getElementById('saveBtn');
+  btn.disabled = true; btn.textContent = 'Saving…';
+  const cfg = {
+    phone:          document.getElementById('cfgPhone').value.trim(),
+    phone_display:  document.getElementById('cfgPhoneDisplay').value.trim(),
+    open_time:      document.getElementById('cfgOpen').value,
+    close_time:     document.getElementById('cfgClose').value,
+    close_date:     document.getElementById('cfgCloseDate').value,
+    close_date_end: document.getElementById('cfgCloseDateEnd').value || document.getElementById('cfgCloseDate').value,
+    closed_message: document.getElementById('cfgMsg').value.trim(),
+    timezone:       'Asia/Colombo'
+  };
+  try {
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(cfg,null,2)+'\n')));
+    const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${CONFIG_FILENAME}`, {
+      method: 'PUT',
+      headers: { Authorization:'token '+GH_TOKEN, Accept:'application/vnd.github.v3+json', 'Content-Type':'application/json' },
+      body: JSON.stringify({ message:'Update business config', content, sha: CFG_SHA, branch: GH_BRANCH })
+    });
+    if (!r.ok) throw new Error(await r.text());
+    const d = await r.json();
+    CFG_SHA = d.content.sha;
+    setStatus('saveStatus','✅ Saved! Site updates in ~30 seconds.','ok');
+    applyConfig(cfg); // reflect immediately
+  } catch(e) {
+    setStatus('saveStatus','❌ Save failed: '+e.message,'err');
+  }
+  btn.disabled = false; btn.textContent = '💾 Save & Publish';
+});
+
+// Logout
+document.getElementById('logoutBtn')?.addEventListener('click', () => {
+  sessionStorage.clear(); GH_TOKEN = ''; GH_REPO = '';
+  document.getElementById('adminMainBox').classList.remove('show');
+  document.getElementById('adminLoginBox').classList.add('show');
+  document.getElementById('tokInput').value = '';
+  setStatus('loginStatus','','');
+});
+
+function setStatus(id, msg, cls) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'status-msg' + (cls ? ' '+cls : '');
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+loadConfig();
+setInterval(() => {
+  fetch(CONFIG_FILENAME+'?t='+Date.now()).then(r=>r.json()).then(updateBanner).catch(()=>{});
+}, 60000);
+</script>
+</body>
+</html>
